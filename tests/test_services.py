@@ -40,6 +40,7 @@ PLATFORMS = [
 ]
 
 
+
 @pytest.fixture
 async def service_entities(
     hass: HomeAssistant,
