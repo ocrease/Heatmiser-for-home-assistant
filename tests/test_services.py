@@ -126,7 +126,11 @@ async def test_hold_on(
     service_entities: dict[str, str],
 ) -> None:
     """Test the climate hold-on service."""
-    device = config_entry.runtime_data.coordinator.data[0]["Kitchen"]
+    device = next(
+        device
+        for device in config_entry.runtime_data.coordinator.data[0].values()
+        if device.name == "Kitchen"
+    )
 
     await call_service(
         hass,
@@ -147,7 +151,11 @@ async def test_hold_off(
     service_entities: dict[str, str],
 ) -> None:
     """Test the climate hold-off service."""
-    device = config_entry.runtime_data.coordinator.data[0]["Kitchen"]
+    device = next(
+        device
+        for device in config_entry.runtime_data.coordinator.data[0].values()
+        if device.name == "Kitchen"
+    )
     hold_temperature = device.hold_temp
 
     await call_service(hass, "hold_off", service_entities["climate"])
